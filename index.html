@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maafin Aku Ya? 🥺</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6; /* Warna pink pastel */
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Gambar GIF kucing sedih / imut */
+        img.cute-gif {
+            width: 150px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #ff4d4d;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-yes {
+            background-color: #ff4d4d;
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 77, 77, 0.3);
+        }
+
+        .btn-yes:hover {
+            background-color: #ff1a1a;
+            transform: scale(1.1);
+        }
+
+        .btn-no {
+            background-color: #e0e0e0;
+            color: #333;
+            position: relative; /* Diperlukan untuk efek lari */
+            touch-action: none; /* Mencegah layar nge-zoom saat di-tap cepat */
+            user-select: none; /* Mencegah tombol tersorot/terblok biru */
+        }
+
+        /* Tampilan setelah dimaafkan */
+        #success-message {
+            display: none;
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-container">
+        <!-- Tampilan Awal -->
+        <div id="apology-content">
+            <img src="https://i.pinimg.com/originals/89/09/3d/89093d422b82b9d9ba4d5db430225163.jpg" alt="Kucing Sedih" class="cute-gif">
+            <h1>Halo Sayang... 🥺</h1>
+            <p>Aku tau aku salah dan bikin kamu kesal. Aku benar-benar minta maaf ya. Jangan marah lagi dong, aku janji bakal lebih baik. Dimaafin kan?</p>
+            
+            <div class="btn-container">
+                <button class="btn-yes" onclick="forgiveMe()">Iya, dimaafin ❤️</button>
+                <button class="btn-no" id="btn-no" onmouseover="runAway(event)" ontouchstart="runAway(event)">Nggak mau!</button>
+            </div>
+        </div>
+
+        <!-- Tampilan Setelah Ditekan 'Iya' -->
+        <div id="success-message">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdGxCxX3zEE5CYkwwkuhL41mGl5MdOWsFiOg&s" alt="Kucing Peluk" class="cute-gif">
+            <h1>Yeay! Makasih Sayang! 🥰</h1>
+            <p>I love you so much! Semogaa km makin cantik imut menggemaskannn dan makin cintaa akuuuuu.</p>
+        </div>
+    </div>
+
+    <!-- Container untuk efek animasi love -->
+    <div class="hearts" id="hearts-container"></div>
+
+    <script>
+        // Fungsi untuk membuat tombol "Nggak mau" lari saat didekati kursor/disentuh
+        function runAway(e) {
+            // Mencegah HP melakukan klik bayangan (ghost click) yang bikin freeze
+            if (e) {
+                e.preventDefault(); 
+            }
+
+            const btnNo = document.getElementById('btn-no');
+            
+            // Menghitung batas layar yang aman
+            const maxX = window.innerWidth - btnNo.offsetWidth - 20;
+            const maxY = window.innerHeight - btnNo.offsetHeight - 20;
+            
+            // Posisi acak baru
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        // Fungsi ketika tombol "Iya, dimaafin" ditekan
+        function forgiveMe() {
+            document.getElementById('apology-content').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+            createHearts();
+        }
+
+        // Fungsi untuk membuat efek hujan love (opsional)
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const colors = ['#ff4d4d', '#ff9999', '#ffccce'];
+            
+            for(let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'absolute';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '-5vh';
+                    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.transition = 'transform 3s linear, top 3s linear, opacity 3s linear';
+                    heart.style.opacity = '1';
+                    
+                    heartsContainer.appendChild(heart);
+                    
+                    // Animasi jatuh
+                    setTimeout(() => {
+                        heart.style.top = '100vh';
+                        heart.style.transform = `rotate(${Math.random() * 360}deg)`;
+                        heart.style.opacity = '0';
+                    }, 50);
+
+                    // Hapus elemen setelah selesai animasi
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
